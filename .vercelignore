@@ -1,0 +1,13 @@
+.venv
+.git
+.vscode
+__pycache__
+*.pyc
+.env
+app/.env
+docker
+Dockerfile
+RAG_Project_DB.session.sql
+data/gen_data.py
+requirements.txt
+
