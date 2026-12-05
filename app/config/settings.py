@@ -22,15 +22,28 @@ class LLMSettings(BaseModel):
     max_retries: int = 3
 
 
+class GeminiSettings(LLMSettings):
+    api_key: Optional[str] = Field(default_factory=lambda: os.getenv("GEMINI_API_KEY"))
+    base_url: str = Field(
+        default="https://generativelanguage.googleapis.com/v1beta/openai/"
+    )
+    default_model: str = Field(
+        default_factory=lambda: os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    )
+    embedding_model: str = Field(default="gemini-embedding-001")
+
+
 class OpenAISettings(LLMSettings):
-    api_key: str = Field(default_factory=lambda: os.getenv("OPENAI_API_KEY"))
+    api_key: Optional[str] = Field(default_factory=lambda: os.getenv("OPENAI_API_KEY"))
     base_url: str = Field(default="https://models.github.ai/inference")
     default_model: str = Field(default="gpt-4o")
     embedding_model: str = Field(default="text-embedding-3-small")
 
 
 class DatabaseSettings(BaseModel):
-    service_url: str = Field(default_factory=lambda: os.getenv("TIMESCALE_SERVICE_URL"))
+    service_url: Optional[str] = Field(
+        default_factory=lambda: os.getenv("TIMESCALE_SERVICE_URL")
+    )
 
 
 class VectorStoreSettings(BaseModel):
@@ -39,6 +52,7 @@ class VectorStoreSettings(BaseModel):
 
 
 class Settings(BaseModel):
+    gemini: GeminiSettings = Field(default_factory=GeminiSettings)
     openai: OpenAISettings = Field(default_factory=OpenAISettings)
     database: DatabaseSettings = Field(default_factory=DatabaseSettings)
     vector_store: VectorStoreSettings = Field(default_factory=VectorStoreSettings)

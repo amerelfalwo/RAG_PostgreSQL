@@ -12,19 +12,30 @@ from app.config.settings import get_settings
 class LLMFactory:
     def __init__(self, provider: str):
         self.provider = provider.lower()
-        
+        all_settings = get_settings()
+
+        if self.provider == "openai" and not all_settings.openai.api_key and all_settings.gemini.api_key:
+            logging.warning(
+                "OPENAI_API_KEY is not set; automatically routing request to 'gemini' provider."
+            )
+            self.provider = "gemini"
+
         try:
-            self.settings = getattr(get_settings(), self.provider)
+            self.settings = getattr(all_settings, self.provider)
         except AttributeError:
             raise ValueError(
                 f"Settings for provider '{self.provider}' not found in config/settings.py. "
                 f"Please add {self.provider.capitalize()}Settings to your Settings class."
             )
-            
+
         self.client = self._initialize_client()
 
     def _initialize_client(self) -> Any:
         client_initializers = {
+            "gemini": lambda s: instructor.from_openai(
+                OpenAI(api_key=s.api_key, base_url=s.base_url),
+                mode=instructor.Mode.JSON,
+            ),
             "openai": lambda s: instructor.from_openai(
                 OpenAI(api_key=s.api_key, base_url=s.base_url)
             ),

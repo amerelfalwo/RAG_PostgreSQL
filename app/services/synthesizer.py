@@ -32,14 +32,14 @@ class Synthesizer:
     def generate_response(
         question: str,
         context: List[Tuple[Any, ...]],
-        provider: str = "openai",
+        provider: str = "gemini",
     ) -> SynthesizedResponse:
         """Generates a synthesized response based on the question and context.
 
         Args:
             question: The user's question.
             context: The relevant context retrieved from the knowledge base.
-            provider: The LLM provider to use (default: 'openai').
+            provider: The LLM provider to use (default: 'gemini').
 
         Returns:
             A SynthesizedResponse containing thought process and answer.

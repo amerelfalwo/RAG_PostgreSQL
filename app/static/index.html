@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مركز المساعدة — خدمة العملاء الذكية</title>
+  <meta name="description" content="مساعد خدمة العملاء الذكي بتصميم Google Material Design 3 — جاهز للاستخدام والتضمين في أي موقع." />
+
+  <!-- Google Fonts: Cairo (Arabic) + Roboto (Latin) + Material Symbols Rounded -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,-25..200&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/static/styles.css?v=2" />
+</head>
+<body>
+  <!-- Subtle Google 4-color top hairline -->
+  <div class="google-accent-bar" aria-hidden="true">
+    <span class="bar-blue"></span>
+    <span class="bar-red"></span>
+    <span class="bar-yellow"></span>
+    <span class="bar-green"></span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="top-bar" role="banner">
+      <div class="top-bar-inner">
+        <div class="brand-group">
+          <div class="brand-logo" aria-hidden="true">
+            <span class="material-symbols-rounded icon-filled">support_agent</span>
+          </div>
+          <div class="brand-text">
+            <h1 id="brandTitle" class="brand-title">مركز المساعدة</h1>
+            <div class="status-row">
+              <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+              <span id="statusText" class="status-text">متاح الآن • ردود فورية</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button
+            type="button"
+            id="embedBtn"
+            class="tonal-btn"
+            aria-label="تضمين الويدجت في موقعك"
+          >
+            <span class="material-symbols-rounded" aria-hidden="true">code</span>
+            <span class="btn-label" data-i18n="embedBtn">تضمين في موقعك</span>
+          </button>
+
+          <button
+            type="button"
+            id="langToggleBtn"
+            class="icon-btn"
+            title="تغيير اللغة / Switch Language"
+            aria-label="تغيير اللغة"
+          >
+            <span class="material-symbols-rounded" aria-hidden="true">translate</span>
+          </button>
+
+          <button
+            type="button"
+            id="themeToggleBtn"
+            class="icon-btn"
+            title="الوضع الداكن / الفاتح"
+            aria-label="تبديل المظهر"
+          >
+            <span class="material-symbols-rounded" id="themeIcon" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <button
+            type="button"
+            id="newChatBtn"
+            class="icon-btn"
+            title="محادثة جديدة"
+            aria-label="بدء محادثة جديدة"
+          >
+            <span class="material-symbols-rounded" aria-hidden="true">edit_square</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Chat Stage -->
+    <main class="chat-stage" id="chatStage" role="main">
+      <div class="chat-container">
+        <!-- Welcome Hero (hidden once conversation starts) -->
+        <section class="welcome-view" id="welcomeView" aria-label="الترحيب">
+          <div class="welcome-badge">
+            <span class="google-dots" aria-hidden="true">
+              <i class="dot-b"></i><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i>
+            </span>
+            <span data-i18n="heroBadge">مساعد خدمة العملاء الذكي</span>
+          </div>
+
+          <h2 class="welcome-heading" data-i18n="heroTitle">كيف يمكننا مساعدتك اليوم؟</h2>
+          <p class="welcome-subtitle" data-i18n="heroSubtitle">
+            اختر قسماً أو اكتب سؤالك مباشرة للحصول على إجابة دقيقة وفورية من قاعدة المعرفة.
+          </p>
+
+          <!-- Category Filter Chips -->
+          <div class="category-chips" id="heroCategoryChips" role="group" aria-label="تصفية حسب القسم"></div>
+
+          <!-- Suggested Quick Questions -->
+          <div class="suggestions-grid" id="suggestionsGrid" aria-label="أسئلة مقترحة"></div>
+        </section>
+
+        <!-- Messages Stream -->
+        <section
+          class="messages-list"
+          id="messagesList"
+          aria-live="polite"
+          aria-label="سجل المحادثة"
+        ></section>
+      </div>
+    </main>
+
+    <!-- Sticky Bottom Composer -->
+    <footer class="composer-dock" role="contentinfo">
+      <div class="composer-inner">
+        <!-- Compact Category Chips Bar (visible when chatting) -->
+        <div class="compact-filters hidden" id="compactFilters" role="group" aria-label="القسم النشط"></div>
+
+        <form id="chatForm" class="composer-form" autocomplete="off">
+          <div class="composer-pill">
+            <textarea
+              id="messageInput"
+              class="composer-input"
+              rows="1"
+              maxlength="2000"
+              placeholder="اكتب سؤالك هنا... (مثال: كم يستغرق التوصيل؟)"
+              aria-label="اكتب سؤالك"
+            ></textarea>
+
+            <div class="composer-actions">
+              <button
+                type="submit"
+                id="sendBtn"
+                class="send-btn"
+                disabled
+                aria-label="إرسال الرسالة"
+              >
+                <span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <p class="composer-disclaimer" data-i18n="disclaimer">
+          يعتمد المساعد الذكي على قاعدة المعرفة الخاصة بالموقع. للطلبات العاجلة يرجى التواصل مع الدعم المباشر.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Embed & Customization Modal (Material 3 Dialog) -->
+  <div class="modal-backdrop hidden" id="embedModal" role="dialog" aria-modal="true" aria-labelledby="embedModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="material-symbols-rounded modal-icon" aria-hidden="true">widgets</span>
+          <h3 id="embedModalTitle" data-i18n="embedTitle">تضمين خدمة العملاء في أي موقع</h3>
+        </div>
+        <button type="button" id="closeModalBtn" class="icon-btn" aria-label="إغلاق">
+          <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <p class="modal-desc" data-i18n="embedDesc">
+        أضف هذا السطر داخل وسم <code>&lt;body&gt;</code> في أي موقع (HTML، React، Next.js، WordPress، Shopify) لتفعيل زر المحادثة العائم بثيم Google تلقائياً.
+      </p>
+
+      <div class="embed-controls">
+        <label class="field-group">
+          <span data-i18n="brandNameLabel">اسم الموقع / العلامة التجارية</span>
+          <input type="text" id="embedBrandInput" class="m3-input" value="خدمة العملاء" />
+        </label>
+
+        <label class="field-group">
+          <span data-i18n="colorLabel">اللون الأساسي</span>
+          <div class="color-swatches" id="colorSwatches">
+            <button type="button" class="swatch active" data-color="#1a73e8" style="--swatch:#1a73e8" aria-label="Google Blue"></button>
+            <button type="button" class="swatch" data-color="#188038" style="--swatch:#188038" aria-label="Google Green"></button>
+            <button type="button" class="swatch" data-color="#d93025" style="--swatch:#d93025" aria-label="Google Red"></button>
+            <button type="button" class="swatch" data-color="#7627bb" style="--swatch:#7627bb" aria-label="Material Purple"></button>
+            <button type="button" class="swatch" data-color="#202124" style="--swatch:#202124" aria-label="Charcoal"></button>
+          </div>
+        </label>
+      </div>
+
+      <div class="code-box">
+        <pre id="embedCodePre" dir="ltr"></pre>
+        <button type="button" id="copyEmbedBtn" class="tonal-btn copy-code-btn">
+          <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+          <span id="copyEmbedLabel" data-i18n="copyCode">نسخ الكود</span>
+        </button>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="previewWidgetBtn" class="filled-btn">
+          <span class="material-symbols-rounded" aria-hidden="true">chat_bubble</span>
+          <span data-i18n="previewWidget">تجربة الويدجت العائم هنا</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>
+

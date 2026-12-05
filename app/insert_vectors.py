@@ -23,9 +23,10 @@ batch_size = 50
 
 for i in range(0, len(texts), batch_size):
     batch = texts[i:i + batch_size]
-    batch_embeddings = vec.openai_client.embeddings.create(
+    batch_embeddings = vec.embedding_client.embeddings.create(
         input=batch,
-        model=vec.embedding_model
+        model=vec.embedding_model,
+        dimensions=vec.vector_settings.embedding_dimensions,
     ).data
 
     embeddings.extend([e.embedding for e in batch_embeddings])
